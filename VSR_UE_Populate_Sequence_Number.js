@@ -68,7 +68,7 @@ define(['N/search', 'N/log'], (search, log) => {
 
         if (!parentId) {
             log.debug('Project Skip', 'No Parent found');
-            return; 
+            return;
         }
 
         const parentLookup = search.lookupFields({
@@ -88,9 +88,9 @@ define(['N/search', 'N/log'], (search, log) => {
             typeName = typeLookup.name || "";
         }
 
-        const isPM = typeName.toUpperCase().includes('PM') || 
-                     (newRecord.getValue({ fieldId: 'companyname' }) || "").toUpperCase().includes('PM');
-        
+        const isPM = typeName.toUpperCase().includes('PM') ||
+            (newRecord.getValue({ fieldId: 'companyname' }) || "").toUpperCase().includes('PM');
+
         const prefix = isPM ? 'PM' : 'SA';
 
         const projectSearch = search.create({
